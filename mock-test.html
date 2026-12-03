@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEE Knowledge | Mock Test Series</title>
+<style>
+:root{--blue:#1456c0;--navy:#10264d;--bg:#f3f6fb;--card:#fff;--text:#17243a;--muted:#65748b;--green:#16834a;--red:#c43d46;--line:#dce4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text)}
+header{background:linear-gradient(120deg,#10264d,#1765cf);color:white;padding:24px max(18px,calc((100% - 1100px)/2))}
+header h1{margin:0 0 6px;font-size:26px}header p{margin:0;color:#dce9ff}
+main{max-width:1100px;margin:24px auto;padding:0 16px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #17365d0a;margin-bottom:18px}
+h2{margin:0 0 16px;font-size:21px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+label{display:block;font-weight:700;margin-bottom:8px}select{width:100%;padding:13px;border:1px solid #cbd6e5;border-radius:9px;background:white;font-size:16px;color:var(--text)}
+button{border:0;border-radius:9px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf1fc;color:var(--blue)}.danger{background:#fff0f0;color:var(--red)}
+button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+.feature{padding:14px;background:#f5f8fd;border-radius:10px}.feature b{display:block;margin-bottom:5px}.hidden{display:none!important}
+.test-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.timer{font-size:22px;font-weight:800;color:var(--blue);background:#edf4ff;padding:10px 15px;border-radius:10px}
+.progress{height:8px;background:#e7edf5;border-radius:10px;overflow:hidden;margin:16px 0}.progress>div{height:100%;background:var(--blue);width:0}
+.question-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px}
+.qtext{font-size:19px;line-height:1.55;margin:18px 0}.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:13px;border-radius:10px;margin:10px 0;cursor:pointer;line-height:1.4}.option:hover{border-color:var(--blue);background:#f7faff}.option input{margin-top:3px;accent-color:var(--blue)}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.palette button{padding:10px 0;background:#edf1f7;color:#34445c}.palette button.current{outline:2px solid var(--blue)}.palette button.answered{background:#d9f4e4;color:#11633a}.palette button.marked{background:#fff0d8;color:#855000}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px}
+.result-score{font-size:42px;font-weight:800;color:var(--blue)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}.stat{background:#f5f8fd;padding:14px;border-radius:10px}.stat strong{font-size:22px;display:block;margin-top:5px}
+.review-item{border-top:1px solid var(--line);padding:16px 0;line-height:1.5}.correct{color:var(--green);font-weight:700}.wrong{color:var(--red);font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:760px){.question-layout{grid-template-columns:1fr}.palette{grid-template-columns:repeat(6,1fr)}header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><h1>JEE KNOWLEDGE — MOCK TEST SERIES</h1><p>Practice smart. Test yourself. Improve every attempt.</p></header>
+<main>
+<section id="setup" class="panel">
+<h2>Configure your mock test</h2>
+<p class="muted">Choose a subject and test duration. A fresh randomized set is created every time you start.</p>
+<div class="grid">
+<div><label for="subject">Select subject</label><select id="subject"><option value="All">Full Mock Test — Physics, Chemistry & Mathematics</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select></div>
+<div><label for="duration">Test duration</label><select id="duration"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60" selected>60 minutes</option><option value="90">90 minutes</option><option value="180">180 minutes</option></select></div>
+<div><label for="count">Number of questions</label><select id="count"><option value="10">10 questions</option><option value="15">15 questions</option><option value="20" selected>20 questions</option><option value="30">30 questions</option><option value="36">All available questions</option></select></div>
+</div>
+<div class="features">
+<div class="feature"><b>↻ Random questions</b><span class="muted">Question order and options are shuffled.</span></div>
+<div class="feature"><b>◷ Live timer</b><span class="muted">Automatic submission when time ends.</span></div>
+<div class="feature"><b>＋4 / −1 marking</b><span class="muted">Correct +4, incorrect −1, unanswered 0.</span></div>
+<div class="feature"><b>✓ Result & explanations</b><span class="muted">Review answers after submission.</span></div>
+</div>
+<div class="actions"><button class="primary" id="start">Start Mock Test</button></div>
+<p class="muted" style="font-size:13px">Demo question bank: 36 original practice questions (12 per subject). Expand the bank to support larger full-length JEE simulations.</p>
+</section>
+
+<section id="test" class="hidden">
+<div class="panel">
+<div class="test-top"><div><b id="testTitle">Mock Test</b><div class="muted" id="testInfo"></div></div><div class="timer" id="timer">60:00</div></div>
+<div class="progress"><div id="progressBar"></div></div>
+<div class="qmeta"><span id="qNumber"></span><span id="qSubject"></span></div>
+<div class="question-layout">
+<div>
+<div class="qtext" id="questionText"></div>
+<div id="options"></div>
+<div class="actions">
+<button class="secondary" id="prev">← Previous</button><button class="secondary" id="mark">☆ Mark for review</button><button class="secondary" id="clear">Clear response</button><button class="primary" id="next">Save & Next →</button>
+</div>
+</div>
+<aside class="panel" style="margin:0;padding:16px">
+<b>Question palette</b><p class="muted" style="font-size:13px">Green = answered · Amber = review</p>
+<div class="palette" id="palette"></div>
+<div class="actions"><button class="danger" id="submit" style="width:100%">Submit Test</button></div>
+</aside>
+</div>
+</div>
+</section>
+
+<section id="results" class="panel hidden">
+<h2>Test submitted — Your result</h2><div class="result-score" id="score">0 / 0</div><div class="muted" id="resultLine"></div>
+<div class="stats">
+<div class="stat">Correct<strong id="correctCount">0</strong></div><div class="stat">Incorrect<strong id="wrongCount">0</strong></div><div class="stat">Unanswered<strong id="blankCount">0</strong></div><div class="stat">Accuracy<strong id="accuracy">0%</strong></div>
+</div>
+<div class="actions"><button class="primary" id="retry">Generate New Test</button><button class="secondary" onclick="window.print()">Print Result</button></div>
+<h2 style="margin-top:28px">Answer review & explanations</h2><div id="review"></div>
+</section>
+</main>
+<footer>JEE Knowledge · Mock Test Series · For practice and self-assessment</footer>
+<script>
+const bank = [
+{ s:"Physics",q:"The dimensional formula of Planck's constant is:",o:["[ML²T⁻¹]","[MLT⁻²]","[ML²T⁻²]","[M⁰L⁰T⁰]"],a:0,e:"Planck's constant = energy × time. Its dimensions are [ML²T⁻²] × [T] = [ML²T⁻¹]."},
+{ s:"Physics",q:"A body starts from rest and moves with uniform acceleration 2 m/s². Distance covered in 5 s is:",o:["10 m","20 m","25 m","50 m"],a:2,e:"Use s = ut + ½at² = 0 + ½ × 2 × 25 = 25 m."},
+{ s:"Physics",q:"The SI unit of electric potential is:",o:["Ampere","Volt","Ohm","Coulomb"],a:1,e:"Electric potential is measured in volts (V), equal to joule per coulomb."},
+{ s:"Physics",q:"For a projectile, the horizontal component of velocity (neglecting air resistance) is:",o:["Increasing","Decreasing","Constant","Zero at the top"],a:2,e:"There is no horizontal acceleration in ideal projectile motion, so horizontal velocity remains constant."},
+{ s:"Physics",q:"Two resistors of 2 Ω and 3 Ω are connected in series. Their equivalent resistance is:",o:["1.2 Ω","5 Ω","6 Ω","2.5 Ω"],a:1,e:"For series connection, equivalent resistance is the sum: 2 + 3 = 5 Ω."},
+{ s:"Physics",q:"The slope of a velocity-time graph represents:",o:["Displacement","Speed","Acceleration","Momentum"],a:2,e:"The slope is change in velocity divided by time, which is acceleration."},
+{ s:"Physics",q:"Which of the following is a scalar quantity?",o:["Force","Displacement","Momentum","Work"],a:3,e:"Work is scalar; force, displacement and momentum are vectors."},
+{ s:"Physics",q:"The focal length of a plane mirror is:",o:["Zero","Infinite","One metre","Negative"],a:1,e:"A plane mirror has infinite radius of curvature and hence infinite focal length."},
+{ s:"Physics",q:"The energy of a photon is given by:",o:["h/ν","hν","ν/h","mc"],a:1,e:"Photon energy is E = hν, where h is Planck's constant and ν is frequency."},
+{ s:"Physics",q:"At the highest point of vertical upward motion, the velocity is:",o:["Maximum","Zero","Equal to g","Infinite"],a:1,e:"Instantaneous velocity becomes zero at the highest point; acceleration remains g downward."},
+{ s:"Physics",q:"The escape speed from a planet depends on:",o:["Mass of the object only","Planet mass and radius","Object shape","Colour of the planet"],a:1,e:"Escape speed is √(2GM/R), depending on the planet's mass and radius."},
+{ s:"Physics",q:"In a purely capacitive AC circuit, current:",o:["Lags voltage by π/2","Leads voltage by π/2","Is in phase","Is zero"],a:1,e:"In a pure capacitor, current leads voltage by 90° (π/2)."},
+{ s:"Chemistry",q:"The number of moles in 18 g of water is:",o:["0.5","1","2","18"],a:1,e:"Molar mass of water is 18 g mol⁻¹. Therefore moles = 18/18 = 1."},
+{ s:"Chemistry",q:"The atomic number of an element is equal to the number of:",o:["Neutrons","Protons","Nucleons","Protons + neutrons"],a:1,e:"Atomic number is the number of protons in the nucleus."},
+{ s:"Chemistry",q:"Which bond is present in sodium chloride?",o:["Covalent","Ionic","Metallic","Hydrogen"],a:1,e:"Sodium transfers an electron to chlorine, forming oppositely charged ions held by ionic attraction."},
+{ s:"Chemistry",q:"The pH of a neutral aqueous solution at 25°C is:",o:["0","5","7","14"],a:2,e:"At 25°C, a neutral solution has equal H⁺ and OH⁻ concentrations and pH 7."},
+{ s:"Chemistry",q:"Which quantum number determines the shape of an orbital?",o:["Principal (n)","Azimuthal (l)","Magnetic (m)","Spin (s)"],a:1,e:"The azimuthal quantum number l determines the subshell and orbital shape."},
+{ s:"Chemistry",q:"The most electronegative element is:",o:["Oxygen","Chlorine","Fluorine","Nitrogen"],a:2,e:"Fluorine has the highest electronegativity on the Pauling scale."},
+{ s:"Chemistry",q:"The oxidation number of oxygen in H₂O₂ is:",o:["−2","−1","0","+1"],a:1,e:"In peroxides, oxygen has oxidation number −1."},
+{ s:"Chemistry",q:"Which gas is released when an acid reacts with a metal carbonate?",o:["Hydrogen","Oxygen","Carbon dioxide","Nitrogen"],a:2,e:"Acid + carbonate produces salt, water and carbon dioxide."},
+{ s:"Chemistry",q:"The hybridisation of carbon in methane (CH₄) is:",o:["sp","sp²","sp³","dsp²"],a:2,e:"Carbon forms four equivalent sigma bonds in a tetrahedral arrangement: sp³."},
+{ s:"Chemistry",q:"Which of these is a strong acid?",o:["CH₃COOH","H₂CO₃","HCl","H₂S"],a:2,e:"Hydrochloric acid ionises almost completely in dilute aqueous solution."},
+{ s:"Chemistry",q:"Avogadro's number is approximately:",o:["6.022 × 10²³","3.14 × 10⁸","9.8","1.6 × 10⁻¹⁹"],a:0,e:"One mole contains approximately 6.022 × 10²³ elementary entities."},
+{ s:"Chemistry",q:"The functional group of aldehydes is:",o:["−OH","−CHO","−COOH","−O−"],a:1,e:"Aldehydes contain the terminal −CHO group."},
+{ s:"Mathematics",q:"The derivative of x² with respect to x is:",o:["x","2x","x²","2"],a:1,e:"By the power rule, d(xⁿ)/dx = nxⁿ⁻¹, so the derivative is 2x."},
+{ s:"Mathematics",q:"The value of sin²θ + cos²θ is:",o:["0","1","2","tan θ"],a:1,e:"This is the fundamental Pythagorean trigonometric identity."},
+{ s:"Mathematics",q:"The determinant of [[1,2],[3,4]] is:",o:["−2","2","10","−10"],a:0,e:"Determinant = 1×4 − 2×3 = −2."},
+{ s:"Mathematics",q:"If f(x) = 3x + 2, then f(4) is:",o:["10","12","14","16"],a:2,e:"Substitute x = 4: f(4) = 3(4) + 2 = 14."},
+{ s:"Mathematics",q:"The sum of the first n natural numbers is:",o:["n²","n(n+1)/2","n(n−1)/2","2n"],a:1,e:"The standard formula is 1 + 2 + ... + n = n(n+1)/2."},
+{ s:"Mathematics",q:"The slope of the line y = 5x − 7 is:",o:["−7","5","7","−5"],a:1,e:"In y = mx + c, the slope is the coefficient m of x."},
+{ s:"Mathematics",q:"The value of log₁₀ 1000 is:",o:["1","2","3","10"],a:2,e:"10³ = 1000, so log₁₀ 1000 = 3."},
+{ s:"Mathematics",q:"The number of ways to arrange 3 distinct objects is:",o:["3","6","9","12"],a:1,e:"The number of permutations is 3! = 3×2×1 = 6."},
+{ s:"Mathematics",q:"The roots of x² − 5x + 6 = 0 are:",o:["1, 6","−2, −3","2, 3","−2, 3"],a:2,e:"Factorise: (x − 2)(x − 3) = 0. Roots are 2 and 3."},
+{ s:"Mathematics",q:"The integral of 1 with respect to x is:",o:["1 + C","x + C","x² + C","0"],a:1,e:"The antiderivative of 1 is x + C."},
+{ s:"Mathematics",q:"The distance between (0,0) and (3,4) is:",o:["3","4","5","7"],a:2,e:"Distance = √[(3−0)² + (4−0)²] = √25 = 5."},
+{ s:"Mathematics",q:"If A = {1,2,3}, the number of subsets of A is:",o:["3","6","8","9"],a:2,e:"A set with n elements has 2ⁿ subsets. Here 2³ = 8."}
+];
+let questions=[],answers={},marked={},index=0,seconds=3600,clock=null,finished=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function startTest(){
+ clearInterval(clock);finished=false;answers={};marked={};index=0;
+ const sub=$('subject').value,mins=Number($('duration').value),n=Number($('count').value);
+ let pool=bank.filter(q=>sub==='All'||q.s===sub);
+ questions=shuffle(pool).slice(0,Math.min(n,pool.length)).map(q=>({...q,opts:shuffle(q.o.map((v,i)=>({v,correct:i===q.a})))}));
+ seconds=mins*60;
+ $('setup').classList.add('hidden');$('results').classList.add('hidden');$('test').classList.remove('hidden');
+ $('testTitle').textContent=sub==='All'?'Full JEE Mock Test':sub+' Mock Test';
+ $('testInfo').textContent=questions.length+' questions · +4 correct · −1 incorrect';
+ render();tick();clock=setInterval(tick,1000);
+}
+function tick(){let m=Math.floor(seconds/60),s=seconds%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(seconds<=0){submitTest(true);return}seconds--}
+function render(){
+ const q=questions[index];$('qNumber').textContent=`Question ${index+1} of ${questions.length}`;$('qSubject').textContent=q.s;
+ $('questionText').textContent=q.q;$('options').innerHTML='';
+ q.opts.forEach((op,i)=>{let lab=document.createElement('label');lab.className='option';let inp=document.createElement('input');inp.type='radio';inp.name='answer';inp.checked=answers[index]===i;inp.addEventListener('change',()=>{answers[index]=i;renderPalette()});let span=document.createElement('span');span.textContent=String.fromCharCode(65+i)+'. '+op.v;lab.append(inp,span);$('options').append(lab)});
+ $('prev').disabled=index===0;$('next').textContent=index===questions.length-1?'Finish →':'Save & Next →';$('mark').textContent=marked[index]?'★ Remove review mark':'☆ Mark for review';
+ $('progressBar').style.width=((Object.keys(answers).length/questions.length)*100)+'%';renderPalette();
+}
+function renderPalette(){$('palette').innerHTML='';questions.forEach((q,i)=>{let b=document.createElement('button');b.textContent=i+1;b.className=(i===index?'current ':'')+(answers[i]!==undefined?'answered ':'')+(marked[i]?'marked':'');b.onclick=()=>{index=i;render()};$('palette').append(b)})}
+$('start').onclick=startTest;$('prev').onclick=()=>{if(index>0){index--;render()}};
+$('next').onclick=()=>{if(index<questions.length-1){index++;render()}else submitTest(false)};
+$('mark').onclick=()=>{marked[index]=!marked[index];render()};
+$('clear').onclick=()=>{delete answers[index];render()};
+$('submit').onclick=()=>{if(confirm('Are you sure you want to submit this test?'))submitTest(false)};
+function submitTest(auto){
+ if(finished)return;finished=true;clearInterval(clock);
+ let correct=0,wrong=0,blank=0,score=0;
+ questions.forEach((q,i)=>{if(answers[i]===undefined)blank++;else if(q.opts[answers[i]].correct){correct++;score+=4}else{wrong++;score-=1}});
+ const accuracy=correct+wrong?Math.round(correct/(correct+wrong)*100):0;
+ $('test').classList.add('hidden');$('results').classList.remove('hidden');
+ $('score').textContent=score+' / '+(questions.length*4);$('resultLine').textContent=(auto?'Time expired. ':'')+'You completed '+questions.length+' questions.';
+ $('correctCount').textContent=correct;$('wrongCount').textContent=wrong;$('blankCount').textContent=blank;$('accuracy').textContent=accuracy+'%';
+ $('review').innerHTML='';
+ questions.forEach((q,i)=>{let chosen=answers[i]===undefined?'Not answered':q.opts[answers[i]].v;let right=q.opts.find(o=>o.correct).v;let div=document.createElement('div');div.className='review-item';let status=answers[i]===undefined?'<span class="muted">Unanswered</span>':q.opts[answers[i]].correct?'<span class="correct">Correct (+4)</span>':'<span class="wrong">Incorrect (−1)</span>';div.innerHTML=`<b>Q${i+1}. ${escapeHtml(q.q)}</b><div>${status}</div><div>Your answer: ${escapeHtml(chosen)}</div><div>Correct answer: <b>${escapeHtml(right)}</b></div><div class="muted">Explanation: ${escapeHtml(q.e)}</div>`;$('review').append(div)});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('retry').onclick=()=>{$('results').classList.add('hidden');$('setup').classList.remove('hidden')};
+</script>
+</body>
+</html>
